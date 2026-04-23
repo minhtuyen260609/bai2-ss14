@@ -1,0 +1,14 @@
+Vì không có transaction nên mỗi bước chạy độc lập và “commit” ngay. Luồng thường là:
+
+Update order → CANCELLED (đã ghi DB).
+Thực hiện hoàn kho.
+Hoàn kho lỗi (productId null) → dừng.
+
+Không có rollback nên trạng thái CANCELLED vẫn giữ dù hoàn kho thất bại.
+
+Thiệt hại:
+
+Tồn kho bị thiếu (không cộng lại hàng đã giữ cho đơn).
+Lệch dữ liệu giữa order và inventory.
+Dễ oversell vì hệ thống nghĩ còn ít hàng hơn thực tế.
+Khó đối soát và phải sửa tay.
